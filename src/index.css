@@ -173,3 +173,11 @@ body {
   from { mask-size: 0% 0%; }
   to { mask-size: 200% 200%; }
 }
+
+@media (pointer: coarse) {
+  .cert-card-container, .glassy-card, .ledger-glass {
+    backdrop-filter: blur(8px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+    transform: translateZ(0); /* Force GPU layering */
+  }
+}

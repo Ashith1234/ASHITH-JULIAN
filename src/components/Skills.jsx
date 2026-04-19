@@ -106,16 +106,22 @@ export default function Skills() {
   const lineRef = useRef(null);
 
   useEffect(() => {
+    const isMobile = window.innerWidth < 1024;
     const ctx = gsap.context(() => {
       // Master scroll timeline for the central "Ink Stroke"
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: 'top 70%',
         end: 'bottom 60%',
-        scrub: 1.5,
+        scrub: isMobile ? 0.3 : 1.5,
         animation: gsap.fromTo(lineRef.current, 
           { scaleY: 0 }, 
-          { scaleY: 1, ease: 'none', transformOrigin: 'top center' }
+          { 
+            scaleY: 1, 
+            ease: 'none', 
+            transformOrigin: 'top center',
+            force3D: true 
+          }
         )
       });
 
@@ -153,8 +159,9 @@ export default function Skills() {
                 trigger: node,
                 start: 'top 90%',
                 end: 'top 65%',
-                scrub: 1.2,
-              }
+                scrub: 0.2, // Ultra snappy
+              },
+              force3D: true
             }
           );
         });
@@ -345,20 +352,47 @@ export default function Skills() {
       <style>{`
         @media (max-width: 900px) {
           .mobile-hidden { display: none !important; }
-          .pipeline-node { flex-direction: column !important; gap: 2rem !important; }
-          .pipeline-node > div:not(.mobile-hidden):not(.connector-point) { width: 100% !important; padding: 0 5vw !important; text-align: left !important; justify-content: flex-start !important; }
-          .pipeline-node > div:not(.mobile-hidden):not(.connector-point) > div { text-align: left !important; justify-content: flex-start !important; }
-          /* Shift the main line over on mobile to act as a left-border timeline instead of center */
-          #skills > div > div > div:nth-child(1), #skills > div > div > div:nth-child(2) {
-            left: 5vw !important; transform: translateX(0) !important;
+          .pipeline-node { 
+            flex-direction: column !important; 
+            gap: 2rem !important;
+            padding-top: 3rem !important;
           }
-          /* Shift the circle nodes */
+          .pipeline-node > div:not(.mobile-hidden):not(.connector-point) { 
+            width: 100% !important; 
+            padding: 0 5vw !important; 
+            text-align: center !important; 
+            justify-content: center !important; 
+          }
+          .pipeline-node > div:not(.mobile-hidden):not(.connector-point) > div { 
+            text-align: center !important; 
+            justify-content: center !important; 
+            margin: 0 auto !important;
+          }
+          /* Centered connector points */
           .pipeline-node > .connector-point {
-            left: 5vw !important; transform: translate(-30%, -50%) !important;
+            left: 50% !important; 
+            top: 0 !important;
+            transform: translate(-50%, -50%) !important;
           }
-          /* Adjust inner tag wrappers to left align */
+          /* Adjust inner tag wrappers to center align */
           .pipeline-node > div:not(.mobile-hidden):not(.connector-point) > div > div {
-             justify-content: flex-start !important;
+             justify-content: center !important;
+          }
+          /* Reduce card padding and title sizes for mobile */
+          .pipeline-node > div:not(.mobile-hidden):not(.connector-point) > div {
+             padding: 1.5rem !important;
+             max-width: 90vw !important;
+          }
+          .pipeline-node h3 {
+             font-size: 1.5rem !important;
+             margin-bottom: 1rem !important;
+          }
+          .pipeline-node p {
+             font-size: 0.85rem !important;
+             margin-bottom: 1.5rem !important;
+          }
+          .pipeline-node .chapter-tag {
+             font-size: 0.7rem !important;
           }
         }
       `}</style>

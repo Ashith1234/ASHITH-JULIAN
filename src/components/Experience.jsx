@@ -61,7 +61,7 @@ export default function Experience() {
           position: absolute;
           top: 0;
           height: 100%;
-          width: 50%;
+          width: 50%; /* Default fallback */
           background: linear-gradient(to right, #0a0d14, #121822);
           box-shadow: inset 0 0 50px rgba(0,0,0,0.8),
                       0 30px 60px rgba(0,0,0,0.6);
@@ -77,6 +77,7 @@ export default function Experience() {
         /* ── Left Page (SIH) ── */
         .page-left {
           left: 0;
+          width: 50%;
           border-radius: 12px 0 0 12px;
           border-left: 2px solid var(--pastel-blue);
           border-right: 1px solid rgba(190, 219, 238, 0.4);
@@ -261,31 +262,53 @@ export default function Experience() {
         /* Mobile Breakpoint */
         @media (max-width: 900px) {
           .book-wrapper {
-            flex-direction: column;
-            height: auto;
-            transform: none !important;
-          }
-          .page-base {
-            position: relative;
-            width: 100%;
-            height: auto;
-            min-height: 500px;
-            border-radius: 12px !important;
-            margin-bottom: 2rem;
-            border: 1px solid var(--pastel-blue);
-          }
-          .page-right-assembly {
-            position: relative;
-            width: 100%;
-            left: 0;
-            transform: none !important;
+            width: 98vw;
+            height: 70vh;
+            transform: rotateX(4deg) rotateY(0deg) scale(0.98);
+            margin: 0 auto;
           }
           .page-content {
-            inset: 1.5rem !important; /* Increased usable space for mobile */
+            inset: 1.5rem 1rem !important;
+            overflow-y: auto;
+            scrollbar-width: none;
           }
-          .book-cover-front { display: none; }
-          .binder-shadow { display: none; }
-          .is-open .page-right-assembly { transform: none; }
+          .page-content::-webkit-scrollbar { display: none; }
+          
+          .book-title {
+            font-size: 1.2rem !important;
+            line-height: 1.1;
+          }
+          .book-subtitle {
+            font-size: 0.7rem !important;
+            margin-bottom: 0.8rem;
+          }
+          .book-p {
+            font-size: 0.7rem !important;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+          }
+          .highlight-box {
+            padding: 0.6rem 0.8rem;
+            margin-bottom: 0.8rem;
+          }
+          .highlight-text {
+            font-size: 0.65rem;
+          }
+          .quote-text {
+            font-size: 0.75rem !important;
+          }
+          .quote-text::before {
+            font-size: 1.5rem;
+            left: -10px;
+            top: -5px;
+          }
+          .book-cover-front h3 {
+            font-size: 1.25rem !important;
+            line-height: 1.1 !important;
+          }
+          .book-cover-front {
+            padding: 1.5rem;
+          }
         }
       `}</style>
 
@@ -384,7 +407,7 @@ export default function Experience() {
                <p style={{ fontFamily: 'JetBrains Mono', fontSize: '0.65rem', letterSpacing: '0.5em', color: 'var(--pastel-blue)', marginBottom: '1.5rem' }}>
                  ASHITH JULIAN
                </p>
-               <h3 style={{ fontFamily: 'Cinzel Decorative', fontSize: '2.8rem', lineHeight: 1, marginBottom: '2rem', color: 'var(--ghost)', textShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
+               <h3 style={{ fontFamily: 'Cinzel Decorative', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', lineHeight: 1.1, marginBottom: '2rem', color: 'var(--ghost)', textShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
                  OPERATIONAL DEPLOYMENTS
                </h3>
                <p style={{ fontFamily: 'Shippori Mincho', fontSize: '0.9rem', fontStyle: 'italic', color: 'rgba(255,255,255,0.4)' }}>

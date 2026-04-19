@@ -324,18 +324,18 @@ export default function Services() {
       <div className="relative z-10 w-full max-w-[1400px] mx-auto flex flex-col items-center lg:items-start gap-8 md:gap-12 px-6 md:px-8 py-20">
 
         {/* Section header */}
-        <div className="space-y-3 flex flex-col items-center text-center lg:items-start lg:text-left">
+        <div className="space-y-3 flex flex-col items-center text-center lg:items-start lg:text-left justify-center w-full">
           <p
             className="font-mono text-[0.6rem] tracking-[1.2em] uppercase"
             style={{ color: 'rgba(255,255,255,0.2)' }}
           >
             Core Competencies
           </p>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl uppercase tracking-tight text-white">
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl uppercase tracking-tight text-white text-center lg:text-left">
             Technical Ecosystem
           </h2>
           <p
-            className="font-body text-sm italic"
+            className="font-body text-sm italic text-center lg:text-left"
             style={{ color: 'rgba(255,255,255,0.3)' }}
           >
             Hover a card to explore the service in detail.
@@ -343,19 +343,22 @@ export default function Services() {
         </div>
 
         {/* ── Flex row of cards ────────────────────────────────────────────── */}
-        <div className="flex flex-col lg:flex-row gap-4 w-full" style={{ minHeight: '520px' }}>
+        <div className="flex flex-row gap-4 w-full" style={{ minHeight: '520px' }}>
           <style>{`
-             @media (min-width: 1024px) {
-               .services-container { height: 65vh; }
-             }
-             @media (max-width: 1023px) {
-               .services-container { height: auto; padding-bottom: 2rem; gap: 1.5rem !important; }
-               .services-container > div { 
-                 min-height: 180px; 
+             .services-container { height: 65vh; min-height: 520px; }
+             @media (max-width: 1024px) {
+               .services-container { height: 75vh; gap: 0.5rem !important; flex-direction: row !important; }
+               /* Reduce padding and font sizes for mobile cards */
+               .services-container > div > div:nth-child(4) { 
+                 padding: 1.5rem !important; 
+                 gap: 0.75rem !important;
                }
+               .services-container h3 { font-size: 1.5rem !important; }
+               .services-container p { font-size: 0.75rem !important; }
+               .services-container span { font-size: 0.6rem !important; }
              }
           `}</style>
-          <div className="services-container flex flex-col lg:flex-row gap-4 w-full">
+          <div className="services-container flex flex-row gap-4 w-full">
             {services.map((service) => (
               <ServiceCard
                 key={service.id}

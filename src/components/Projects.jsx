@@ -160,6 +160,7 @@ export default function Projects() {
       };
 
       // Timeline: cube spins −270° over the full scroll distance
+      const isMobile = window.innerWidth < 1024;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapperRef.current,
@@ -167,7 +168,7 @@ export default function Projects() {
           // Scroll through (N-1) extra viewports
           end: `+=${(projects.length - 1) * 100}%`,
           pin: true,           // pins wrapperRef while scrolling
-          scrub: 1.2,          // ties rotation to scroll, with 1.2s smoothing
+          scrub: isMobile ? 0.4 : 1.2, // Much snappier on mobile
           anticipatePin: 1,
           onUpdate,
         },
@@ -176,7 +177,11 @@ export default function Projects() {
       tl.fromTo(
         cubeRef.current,
         { rotateY: 0 },
-        { rotateY: -(projects.length - 1) * 90, ease: 'none' }
+        { 
+          rotateY: -(projects.length - 1) * 90, 
+          ease: 'none',
+          force3D: true // Force GPU
+        }
       );
     }, wrapperRef);
 
@@ -209,6 +214,14 @@ export default function Projects() {
           .mobile-info-scale {
             transform: scale(0.85);
             transform-origin: top center;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+          }
+          .mobile-info-scale > div > div {
+            align-items: center !important;
+            text-align: center !important;
           }
           .mobile-hide-narrative {
             display: none !important;

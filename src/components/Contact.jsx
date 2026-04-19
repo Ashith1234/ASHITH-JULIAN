@@ -148,7 +148,7 @@ export default function Contact() {
         }}
       >
         {/* ────────────── LEFT — dark contact details ────────────── */}
-        <div style={{
+        <div className="contact-details-panel" style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(135deg, #0d0f10 0%, #111316 100%)',
           display: 'flex', flexDirection: 'column',
@@ -243,7 +243,7 @@ export default function Contact() {
         </div>
 
         {/* ────────────── RIGHT — white WhatsApp panel ────────────── */}
-        <div style={{
+        <div className="whatsapp-panel" style={{
           position: 'absolute', inset: 0,
           background: '#f5f5f7',
           clipPath: `inset(0 0 0 ${pos}%)`,
@@ -360,6 +360,7 @@ export default function Contact() {
 
         {/* ────────────── DRAG HANDLE ────────────── */}
         <div
+          className="contact-drag-handle"
           onMouseDown={startDrag}
           onTouchStart={startDrag}
           style={{
@@ -440,6 +441,28 @@ export default function Contact() {
         }
         .wa-btn:hover .wa-arrow {
           transform: translateX(5px);
+        }
+        @media (max-width: 900px) {
+          #contact { padding: 4rem 5vw !important; }
+          /* Reduce the overall size of the contact card slider for mobile */
+          #contact > div:nth-child(2) { 
+            transform: scale(0.85);
+            transform-origin: center center;
+            margin: -2rem 0;
+          }
+          .contact-details-panel,
+          .whatsapp-panel {
+            padding: 1.5rem !important;
+          }
+          .contact-details-panel p:first-child,
+          .whatsapp-panel p:first-child {
+            display: none; /* Hide top labels on mobile to save space */
+          }
+          .wa-btn {
+            padding: 10px 20px !important;
+            font-size: 0.85rem !important;
+          }
+          .wa-arrow { display: none; }
         }
       `}</style>
     </section>

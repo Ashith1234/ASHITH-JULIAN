@@ -73,18 +73,18 @@ export default function Certifications() {
       <div className="relative z-10 w-full max-w-6xl px-10 md:px-14 lg:px-6 flex flex-col items-center gap-14">
 
         {/* ── Section Header ── */}
-        <div className="text-center flex flex-col gap-5 items-center">
+        <div className="text-center flex flex-col gap-5 items-center justify-center">
           <div className="flex items-center justify-center gap-4">
             <div className="w-12 h-[1px] bg-white/10" />
             <p className="font-mono text-[0.65rem] tracking-[1em] text-white/30 uppercase">Credentials</p>
             <div className="w-12 h-[1px] bg-white/10" />
           </div>
 
-          <h2 className="font-display text-4xl md:text-6xl text-white uppercase tracking-tighter">
+          <h2 className="font-display text-4xl md:text-6xl text-white uppercase tracking-tighter text-center">
             Master <span className="text-white/40 italic font-body lowercase tracking-normal px-2">Seals</span>
           </h2>
 
-          <p className="font-body text-sm italic text-white/30 max-w-sm">
+          <p className="font-body text-sm italic text-white/30 max-w-sm text-center">
             Industry-verified certifications proving real-world system engineering expertise.
           </p>
         </div>
